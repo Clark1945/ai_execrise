@@ -1,0 +1,10 @@
+# 模擬資料：非任何實際 EDA 工具的輸出
+2026-12-01 09:00:01 INFO  DRC run started, deck=demo.drc
+2026-12-01 09:00:02 INFO  Loading layout /work/demo/top.gds
+2026-12-01 09:00:05 WARNING Layer 31/0 is defined but empty
+2026-12-01 09:03:10 INFO  Checking rule M1.S.1
+2026-12-01 09:07:44 ERROR Cannot write /scratch/job1042/tmp_0001.db: No space left on device
+2026-12-01 09:07:45 ERROR Cannot write /scratch/job1042/tmp_0002.db: No space left on device
+2026-12-01 09:07:46 ERROR Cannot write /scratch/job1042/tmp_0003.db: No space left on device
+2026-12-01 09:07:50 FATAL DRC aborted, results database is incomplete
+2026-12-01 09:07:50 INFO  Summary: 0 warnings in rule check stage

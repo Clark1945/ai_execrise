@@ -1,0 +1,7 @@
+# 模擬資料：非任何實際安裝程式的輸出
+[10:12:00] Installing package demo-eda 1.0
+[10:12:03] Checking license server 27000@licsrv
+[10:12:08] Error: connect to licsrv:27000 failed: Connection refused
+[10:12:09] Retrying (1/2)
+[10:12:14] Error: connect to licsrv:27000 failed: Connection refused
+[10:12:15] Installation finished with errors: 1

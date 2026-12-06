@@ -1,0 +1,32 @@
+dev	License Server 連不上	Error: connect to licsrv:27000 failed: Connection refused
+dev	License Server 連不上	Cannot connect to license server system. (-15,570)
+dev	License 數量用完	Licensed number of users already reached. Feature: demo_drc
+dev	License 過期或功能未授權	FLEXnet Licensing error: Feature has expired
+dev	Scratch 暫存磁碟或配額不足	Cannot write /scratch/job7/tmp.db: Disk quota exceeded
+dev	EDA 工作記憶體不足被終止	terminate called after throwing an instance of 'std::bad_alloc'
+dev	排程工作一直等待或被拒絕	sbatch: error: Batch job submission failed: Requested node configuration is not available
+dev	缺少共享函式庫	error while loading shared libraries: libXm.so.4: cannot open shared object file
+dev	檔案權限不足	bash: ./run_lvs.sh: Permission denied
+dev	Rule deck 或輸入檔找不到	ERROR: unable to open rule file /pdk/demo/drc.rule: No such file or directory
+dev	LVS 比對不一致	LVS completed. Result: netlists do not match
+dev	JVM 記憶體不足	java.lang.OutOfMemoryError: Java heap space
+dev	NONE	ERROR: clock domain crossing violation on signal sync_ff
+dev	NONE	Error: segmentation fault in plugin viewer
+dev	NONE	今天午餐吃什麼
+dev	NONE	ERROR: antenna ratio exceeded on net n123
+test	License Server 連不上	lmgrd is not running: License server machine is down or not responding
+test	License 數量用完	checkout failed: all licenses for demo_lvs are in use
+test	License 過期或功能未授權	No such feature exists. Feature: demo_lpe
+test	Scratch 暫存磁碟或配額不足	write error on /tmp/run/db.part: No space left on device
+test	EDA 工作記憶體不足被終止	slurmstepd: error: Detected 1 oom-kill event(s). Some of your processes may have been killed
+test	排程工作一直等待或被拒絕	我的 LSF job 一直是 PEND 狀態
+test	缺少共享函式庫	./demo_tool: /lib64/libc.so.6: version `GLIBC_2.34' not found
+test	檔案權限不足	cannot create directory '/proj/demo/run': Permission denied
+test	Rule deck 或輸入檔找不到	Error: include file layers.inc not found
+test	LVS 比對不一致	比對結果 INCORRECT，元件數量對不上
+test	Redis 連線被拒	Could not connect to Redis at 127.0.0.1:6379: Connection refused
+test	認證失敗 401	HTTP 401 Unauthorized: token expired
+test	NONE	ERROR: timing constraint not met, slack -0.12ns
+test	NONE	kernel: nvme0: I/O timeout, aborting
+test	NONE	如何申請年假
+test	NONE	Error: unsupported GDS record type 0x99

@@ -1,0 +1,105 @@
+# log-assistant
+
+用地端模型診斷 log 的小工具：解析出錯誤、歸併重複訊息、從知識庫檢索相關條目，再由本機的 LLM 整理成 Markdown 報告。推論與檢索都在本機完成。
+
+```
+log 檔 → logparser.py → 向量檢索 (bge-m3 + Chroma) → qwen3 (Ollama) → Markdown 報告
+```
+
+## 安裝
+
+需要 Python（開發環境為 3.13）和 [Ollama](https://ollama.com)。以下為 Windows PowerShell，請在專案根目錄執行。
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+ollama pull bge-m3
+ollama pull qwen3:4b-instruct
+.venv\Scripts\python.exe build_index.py
+```
+
+Linux 請把 `.venv\Scripts\python.exe` 換成 `.venv/bin/python`（尚未在 Linux 上驗證）。
+
+## 使用
+
+```powershell
+.venv\Scripts\python.exe diagnose.py samples\drc_run.log -o report.md
+```
+
+| 參數 | 作用 |
+|---|---|
+| `-o FILE` | 報告寫入檔案，預設印到畫面 |
+| `--no-llm` | 只做解析，不需要 Ollama 和索引 |
+| `--warnings` | 連 WARNING 一起列 |
+| `--max-issues N` | 最多診斷幾類問題，預設 5 |
+
+只想看解析結果的 JSON：
+
+```powershell
+.venv\Scripts\python.exe logparser.py samples\install.log
+```
+
+直接問知識庫：
+
+```powershell
+.venv\Scripts\python.exe rag.py "license server 連不上怎麼辦"
+```
+
+## 檔案
+
+| 檔案 | 內容 |
+|---|---|
+| `diagnose.py` | CLI 入口與報告產生 |
+| `logparser.py` | 規則式 log 解析，只用標準函式庫 |
+| `rag.py` | 檢索與模型回答 |
+| `build_index.py` | 由 `kb/*.md` 重建向量索引，每個 `##` 標題一個條目 |
+| `evaluate.py`、`eval/cases.tsv` | 檢索評測 |
+| `samples/` | 模擬 log |
+| `tests/` | parser 單元測試 |
+| `chat.py`、`embed.py`、`search.py` | 早期的單項實驗腳本 |
+
+新增知識：在 `kb/` 的 Markdown 加一個 `## 標題` 段落，重新執行 `build_index.py`。
+
+## 測試與評測
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests -t .
+```
+
+```powershell
+.venv\Scripts\python.exe evaluate.py
+```
+
+檢索門檻 `MIN_SIM = 0.50` 由 dev 組選出。test 組（16 題）結果：
+
+| 指標 | 結果 |
+|---|---|
+| 正確條目排第一 | 10/12 |
+| 正確條目在前三 | 12/12 |
+| 知識庫沒有答案時正確拒答 | 2/4 |
+
+這些數字偏樂觀：知識庫與測試案例出自同一來源、樣本很少，而且只評檢索，沒有評模型回答的正確性。
+
+## 已知限制
+
+- `samples/` 是模擬資料，不是任何實際 EDA 工具的輸出；parser 尚未用真實 log 驗證。
+- 知識庫是一般性的排查方向，執行指令前請自行查證。
+- 解析靠關鍵字規則，可能漏抓或誤抓；結尾的統計行（如 `errors: 1`）也會被當成問題。
+- 不會把有因果關係的錯誤串起來（例如磁碟滿導致 DRC 中止）。
+- 知識庫沒收錄的問題，仍可能配到不相關的條目。
+
+## 離線環境部署（尚未驗證）
+
+在有網路、且作業系統與 Python 版本相同的機器上：
+
+```powershell
+pip download -r requirements.txt -d wheels
+```
+
+把 `wheels/` 帶進內網後：
+
+```powershell
+pip install --no-index --find-links wheels -r requirements.txt
+```
+
+模型需另外把 Ollama 的模型目錄（Windows 預設為 `%USERPROFILE%\.ollama\models`）複製到目標機器。

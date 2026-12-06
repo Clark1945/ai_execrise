@@ -1,11 +1,13 @@
+import pathlib
 import sys
 import requests
 import chromadb
 
 OLLAMA = "http://localhost:11434"
 CHAT_MODEL = "qwen3:4b-instruct"
-MIN_SIM = 0.45  # 暫定值，只對這個小知識庫有意義
+MIN_SIM = 0.50  # 由 evaluate.py 的 dev 組選出；知識庫或 embedding 模型變更後要重測
 TOP_K = 3
+DB_PATH = str(pathlib.Path(__file__).parent / "chroma_db")
 
 def embed(text):
     r = requests.post(f"{OLLAMA}/api/embed",
@@ -14,7 +16,7 @@ def embed(text):
     return r.json()["embeddings"][0]
 
 def retrieve(question):
-    col = chromadb.PersistentClient(path="./chroma_db").get_collection("kb_errors")
+    col = chromadb.PersistentClient(path=DB_PATH).get_collection("kb_errors")
     res = col.query(query_embeddings=[embed(question)], n_results=TOP_K)
     hits = []
     for doc, dist in zip(res["documents"][0], res["distances"][0]):
@@ -23,8 +25,9 @@ def retrieve(question):
             hits.append((sim, doc))
     return hits
 
-def answer(question):
-    hits = retrieve(question)
+def answer(question, query=None):
+    """query 是檢索用的文字，沒給就用 question。"""
+    hits = retrieve(query or question)
     if not hits:
         return "知識庫裡沒有找到相關資料。", hits
 
