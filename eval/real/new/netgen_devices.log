@@ -1,0 +1,45 @@
+Netgen 1.5.133 compiled on Thu Dec  1 22:32:11 UTC 2022
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file a.spice
+Reading netlist file extra.spice
+Reading setup file setup.tcl
+Comparison output logged to file /tmp/log-assistant-new/comp.out
+Logging to file "/tmp/log-assistant-new/comp.out" enabled
+Contents of circuit 1:  Circuit: 'inv'
+Circuit inv contains 2 device instances.
+  Class: pfet                  instances:   1
+  Class: nfet                  instances:   1
+Circuit contains 4 nets.
+Contents of circuit 2:  Circuit: 'inv'
+Circuit inv contains 3 device instances.
+  Class: pfet                  instances:   1
+  Class: nfet                  instances:   2
+Circuit contains 4 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'inv'
+Circuit inv contains 2 device instances.
+  Class: pfet                  instances:   1
+  Class: nfet                  instances:   1
+Circuit contains 4 nets.
+Contents of circuit 2:  Circuit: 'inv'
+Circuit inv contains 2 device instances.
+  Class: pfet                  instances:   1
+  Class: nfet                  instances:   1
+Circuit contains 4 nets.
+
+Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+Circuit 1 contains 4 nets,    Circuit 2 contains 4 nets.
+
+Netlists match uniquely.
+There were property errors.
+nfet1 vs. nfet1:
+ M circuit1: 1   circuit2: 2   (delta=1, cutoff=0)
+Result: Circuits match uniquely.
+Property errors were found.
+The following cells had property errors: inv
+
+Logging to file "/tmp/log-assistant-new/comp.out" disabled
+LVS Done.

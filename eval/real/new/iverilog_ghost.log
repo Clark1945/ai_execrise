@@ -1,0 +1,5 @@
+ghost.v:1: error: Unknown module type: ghost
+2 error(s) during elaboration.
+*** These modules were missing:
+        ghost referenced 1 times.
+***

@@ -1,0 +1,2 @@
+dup.v:1: error: 'a' has already been declared in this scope.
+dup.v:1:      : It was declared here as a net.

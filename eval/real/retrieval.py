@@ -12,12 +12,14 @@ from logparser import parse_file  # noqa: E402
 
 
 def main():
+    # --check 加上模型的相關性判斷，和 diagnose.py 的行為相同
+    search = rag.relevant_hits if "--check" in sys.argv else rag.retrieve
     totals = {}
     for row in (HERE / "retrieval.tsv").read_text(encoding="utf-8").splitlines():
         name, line, expected = row.split("\t")
         issues = {i.first_line: i for i in parse_file(HERE / f"{name}.log")}
         hits = [(sim, doc.splitlines()[0].strip())
-                for sim, doc in rag.retrieve(issues[int(line)].message)]
+                for sim, doc in search(issues[int(line)].message)]
         t = totals.setdefault(name.split("/")[0], [0, 0, 0, 0, 0])
         if expected == "NONE":
             ok = not hits

@@ -99,18 +99,25 @@ Linux 請把 `.venv\Scripts\python.exe` 換成 `.venv/bin/python`（尚未在 Li
 
 ### 用真實訊息測檢索
 
-query 是 parser 從 `eval/real/` 抓到的訊息，預期條目列在 `eval/real/retrieval.tsv`。知識庫和門檻都沒有為這批資料調整：
+query 是 parser 從 `eval/real/` 抓到的訊息，預期條目列在 `eval/real/retrieval.tsv`。向量檢索之後有兩個處理：
 
-| 組別 | 正確條目排第一 | 正確條目在前三 | 知識庫沒答案時正確拒答 |
-|---|---|---|---|
-| dev | 4/6 | 5/6 | 4/6 |
-| holdout | 7/8 | 7/8 | 3/6 |
+- `errno=N` 會補上 Linux 的錯誤文字再檢索。
+- 模型逐一判斷檢索到的條目是否屬於同一類故障，不屬於就丟掉；全部丟掉時回答查無資料。沒通過的條目會在報告列為「可能相關（未確認）」，但不會交給模型生成診斷。
 
-實跑完整診斷時，檢索配錯條目後模型常照著錯的資料回答，例如把 Yosys 的多重驅動說成 LVS 不一致。磁碟寫滿（errno=28）的訊息則沒有任何條目過門檻。
+| 資料 | 排第一（只用向量） | 排第一（加判斷） | 正確拒答（只用向量） | 正確拒答（加判斷） |
+|---|---|---|---|---|
+| dev + holdout（調整時看過） | 13/14 | 10/14 | 7/12 | 12/12 |
+| new（定案後才產生） | 6/6 | 3/6 | 6/7 | 7/7 |
+
+取捨：判斷能擋掉亂答，但也會誤拒正確條目，目前主要是 Netgen 的 property errors，這類 LVS 問題會得到「查無資料」，只能從未確認清單找線索。表中數字只計模型實際採用的條目。new 組樣本很少，漏掉的 3 題來自同一個案例。
+
+new 組另外發現 parser 漏抓兩種錯誤（尚未修）：Icarus 的 `Include file ... not found`、Magic 的 `Box tool must be present`。
 
 ```powershell
 .venv\Scripts\python.exe eval\real\retrieval.py
 ```
+
+加上 `--check` 會啟用模型判斷（和 `diagnose.py` 行為相同）。
 
 ## 已知限制
 

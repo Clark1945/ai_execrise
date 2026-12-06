@@ -24,3 +24,16 @@ holdout/netgen_property	27	LVS 比對不一致
 holdout/netgen_property	28	LVS 比對不一致
 holdout/yosys_multidriver	410	NONE
 holdout/yosys_nofile	22	Rule deck 或輸入檔找不到
+new/iverilog_duplicate	1	NONE
+new/iverilog_ghost	1	NONE
+new/iverilog_ghost	2	NONE
+new/klayout_diskfull	1	NONE
+new/klayout_zerodiv	1	NONE
+new/yosys_badcommand	1	NONE
+new/yosys_latch	1	NONE
+new/klayout_readonly	1	檔案權限不足
+new/yosys_permission	1	檔案權限不足
+new/vvp_nofile	1	Rule deck 或輸入檔找不到
+new/netgen_devices	37	LVS 比對不一致
+new/netgen_devices	41	LVS 比對不一致
+new/netgen_devices	42	LVS 比對不一致

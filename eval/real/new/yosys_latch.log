@@ -1,0 +1,3 @@
+ERROR: Assertion failed: selection is not empty: t:$dlatch
+Selection contains:
+top/$auto$proc_dlatch.cc:427:proc_dlatch$15

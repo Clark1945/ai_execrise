@@ -1,0 +1,3 @@
+ERROR: ZeroDivisionError: divided by 0
+  zero.rb:1:in `/'
+  zero.rb:1:in `<main>'

@@ -10,8 +10,15 @@ def title_of(chunk):
     return chunk.splitlines()[0].strip()
 
 
+def refs(hits):
+    return "、".join(f"{title_of(doc)}（{sim:.2f}）" for sim, doc in hits)
+
+
 def build_report(name, issues, answer=None, max_issues=5):
-    """answer(question, query) -> (文字, [(相似度, chunk)])；None 代表只做解析。"""
+    """answer(question, query) -> (文字, 採用的條目, 未確認的條目)；None 代表只做解析。
+
+    條目是 (相似度, chunk)。
+    """
     out = [f"# Log 診斷報告：{name}", ""]
     if not issues:
         return "\n".join(out + ["沒有偵測到符合條件的問題。", ""])
@@ -26,11 +33,12 @@ def build_report(name, issues, answer=None, max_issues=5):
         if answer is None:
             continue
         question = f"以下 Log 的問題原因與處理方式？\n重點訊息：{issue.message}\n前後文：\n{context}"
-        text, hits = answer(question, issue.message)
+        text, hits, unconfirmed = answer(question, issue.message)
         out += ["### 診斷（模型產生，請自行查證）", "", text.strip(), ""]
         if hits:
-            refs = "、".join(f"{title_of(doc)}（{sim:.2f}）" for sim, doc in hits)
-            out += [f"參考知識：{refs}", ""]
+            out += [f"參考知識：{refs(hits)}", ""]
+        if unconfirmed:
+            out += [f"可能相關（未確認，未用於上面的診斷）：{refs(unconfirmed)}", ""]
     return "\n".join(out)
 
 

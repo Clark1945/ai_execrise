@@ -1,0 +1,3 @@
+ERROR: RuntimeError: Cannot determine format from filename in Layout::write
+  write.rb:3:in `write'
+  write.rb:3:in `<main>'
