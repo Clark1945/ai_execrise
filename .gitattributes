@@ -1,0 +1,2 @@
+# shell 腳本在 Windows checkout 時也要保持 LF，否則 bash 無法執行
+*.sh text eol=lf
