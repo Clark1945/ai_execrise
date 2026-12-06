@@ -1,0 +1,26 @@
+dev/iverilog_syntax	1	NONE
+dev/klayout_nofile	1	Rule deck 或輸入檔找不到
+dev/klayout_nofile	2	Rule deck 或輸入檔找不到
+dev/magic_badcmd	9	Rule deck 或輸入檔找不到
+dev/magic_badcmd	10	Rule deck 或輸入檔找不到
+dev/magic_badcmd	12	NONE
+dev/netgen_open	20	LVS 比對不一致
+dev/netgen_open	22	LVS 比對不一致
+dev/vvp_fatal	2	NONE
+dev/vvp_fatal	4	NONE
+dev/yosys_nomodule	35	NONE
+dev/yosys_syntax	28	NONE
+holdout/iverilog_undecl	1	NONE
+holdout/iverilog_undecl	2	NONE
+holdout/iverilog_undecl	3	NONE
+holdout/klayout_badrule	1	NONE
+holdout/klayout_badrule	2	NONE
+holdout/klayout_diskfull	2	Scratch 暫存磁碟或配額不足|磁碟空間不足
+holdout/magic_notech	8	Rule deck 或輸入檔找不到
+holdout/magic_notech	10	Rule deck 或輸入檔找不到
+holdout/netgen_nofile	5	Rule deck 或輸入檔找不到
+holdout/netgen_property	23	LVS 比對不一致
+holdout/netgen_property	27	LVS 比對不一致
+holdout/netgen_property	28	LVS 比對不一致
+holdout/yosys_multidriver	410	NONE
+holdout/yosys_nofile	22	Rule deck 或輸入檔找不到

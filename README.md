@@ -97,6 +97,21 @@ Linux 請把 `.venv\Scripts\python.exe` 換成 `.venv/bin/python`（尚未在 Li
 
 重新產生 log（需在 Linux／WSL 安裝上述工具）：`bash eval/real/generate.sh`
 
+### 用真實訊息測檢索
+
+query 是 parser 從 `eval/real/` 抓到的訊息，預期條目列在 `eval/real/retrieval.tsv`。知識庫和門檻都沒有為這批資料調整：
+
+| 組別 | 正確條目排第一 | 正確條目在前三 | 知識庫沒答案時正確拒答 |
+|---|---|---|---|
+| dev | 4/6 | 5/6 | 4/6 |
+| holdout | 7/8 | 7/8 | 3/6 |
+
+實跑完整診斷時，檢索配錯條目後模型常照著錯的資料回答，例如把 Yosys 的多重驅動說成 LVS 不一致。磁碟寫滿（errno=28）的訊息則沒有任何條目過門檻。
+
+```powershell
+.venv\Scripts\python.exe eval\real\retrieval.py
+```
+
 ## 已知限制
 
 - `samples/` 是模擬資料，不是任何實際 EDA 工具的輸出；parser 只用小型的開源工具案例驗證過（見上節），沒有用商用 EDA 工具的 log。
