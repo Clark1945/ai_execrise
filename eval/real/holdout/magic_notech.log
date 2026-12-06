@@ -1,0 +1,10 @@
+
+Magic 8.3 revision 105 - Compiled on Mon, 06 Dec 2021 22:32:27 +0200.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Loading "m2.tcl" from command line.
+Could not find file 'no_such_tech.tech' in any of these directories:
+         . /usr/lib/x86_64-linux-gnu/magic/sys /usr/lib/x86_64-linux-gnu/magic/sys/current
+Cannot open no_such.gds.gds, no_such.gds.strm or no_such.gds to read GDS-II stream input.

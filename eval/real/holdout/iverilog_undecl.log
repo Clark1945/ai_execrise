@@ -1,0 +1,3 @@
+undecl.v:2: error: Unable to bind wire/reg/memory `undeclared_net' in `top'
+undecl.v:2: error: Unable to elaborate r-value: undeclared_net
+2 error(s) during elaboration.

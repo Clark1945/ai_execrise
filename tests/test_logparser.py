@@ -26,6 +26,14 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(parse(lines), [])
         self.assertEqual(len(parse(lines, min_level="WARNING")), 1)
 
+    def test_lines_taken_from_real_tool_output(self):
+        for line in ["Result: Netlists do not match.",
+                     "Circuit 1 contains 4 nets,    Circuit 2 contains 5 nets. *** MISMATCH ***",
+                     "File no_such_cell.mag couldn't be read",
+                     "No such file or directory"]:
+            self.assertEqual(classify(line), "ERROR", line)
+        self.assertIsNone(classify("Netlists match uniquely."))
+
 
 if __name__ == "__main__":
     unittest.main()

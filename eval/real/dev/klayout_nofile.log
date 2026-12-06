@@ -1,0 +1,5 @@
+ERROR: In check.drc: 'source': Unable to open file: /tmp/log-assistant-eda/no_such.gds (errno=2) in Layout::read
+ERROR: RuntimeError: 'source': Unable to open file: /tmp/log-assistant-eda/no_such.gds (errno=2) in Layout::read in Executable::execute
+  check.drc:1:in `execute'
+  :/built-in-macros/drc_interpreters.lym:31:in `instance_eval'
+  :/built-in-macros/drc_interpreters.lym:31:in `execute'

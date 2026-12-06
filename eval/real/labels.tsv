@@ -1,0 +1,20 @@
+file	error	ignore
+dev/iverilog_syntax	1	2
+dev/klayout_drc		
+dev/klayout_nofile	1,2	
+dev/magic_badcmd	9,10,12	
+dev/netgen_match		
+dev/netgen_open	20,22	
+dev/vvp_fatal	2,4	
+dev/yosys_nomodule	35	
+dev/yosys_ok		
+dev/yosys_syntax	28	
+holdout/iverilog_undecl	1,2	3
+holdout/iverilog_width		
+holdout/klayout_badrule	1,2	
+holdout/klayout_diskfull	2	
+holdout/magic_notech	8,10	
+holdout/netgen_nofile	5	
+holdout/netgen_property	23,27,28	
+holdout/yosys_multidriver	410	
+holdout/yosys_nofile	22	

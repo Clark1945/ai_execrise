@@ -9,7 +9,8 @@ LEVELS = [
     ("FATAL", re.compile(r"\b(fatal|panic|segmentation fault|core dumped)\b", re.I)),
     ("ERROR", re.compile(
         r"\b(errors?|failed|failures?|exceptions?|denied|refused|killed)\b"
-        r"|\w+(Error|Exception)\b|no space left|out of memory|cannot ", re.I)),
+        r"|\w+(Error|Exception)\b|no space left|out of memory|cannot "
+        r"|could ?n['o]t |unable to |no such file|\bmismatch|\bdo(es)? not match", re.I)),
     ("WARNING", re.compile(r"\bwarn(ing)?\b", re.I)),
 ]
 # 「0 errors」「errors: 0」是成功的統計行，不是錯誤

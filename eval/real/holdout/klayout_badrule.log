@@ -1,0 +1,5 @@
+ERROR: In bad.drc: undefined method `no_such_check' for #<DRC::DRCLayer:0x00007efc09aac3a8 @engine=DRCEngine(...), @data=#<RBA::Region:0x00007efc09aac510>>
+ERROR: NoMethodError: undefined method `no_such_check' for #<DRC::DRCLayer:0x00007efc09aac3a8 @engine=DRCEngine(...), @data=#<RBA::Region:0x00007efc09aac510>> in Executable::execute
+  bad.drc:3:in `execute'
+  :/built-in-macros/drc_interpreters.lym:31:in `instance_eval'
+  :/built-in-macros/drc_interpreters.lym:31:in `execute'

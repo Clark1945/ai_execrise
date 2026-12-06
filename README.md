@@ -80,11 +80,28 @@ Linux 請把 `.venv\Scripts\python.exe` 換成 `.venv/bin/python`（尚未在 Li
 
 這些數字偏樂觀：知識庫與測試案例出自同一來源、樣本很少，而且只評檢索，沒有評模型回答的正確性。
 
+## 用真實工具輸出驗證 parser
+
+`eval/real/` 是 KLayout、Magic、Netgen、Yosys、Icarus Verilog 的實際輸出（Ubuntu 24.04 套件版本），案例很小，錯誤是刻意製造的。dev 組用來調整規則，holdout 組只用來回報。以人工標記的行為準，偵測 ERROR 以上：
+
+| 組別 | 修改規則前 | 修改規則後 |
+|---|---|---|
+| dev | 8/12 行，誤抓 0 | 12/12 行，誤抓 0 |
+| holdout | 12/13 行，誤抓 0 | 13/13 行，誤抓 1 |
+
+唯一的誤抓是 KLayout 一行 `Warning: Could not create ...` 被判成 ERROR。標記與規則由同一來源完成、樣本很少，不代表實際工作環境的表現。
+
+```powershell
+.venv\Scripts\python.exe eval\real\score.py
+```
+
+重新產生 log（需在 Linux／WSL 安裝上述工具）：`bash eval/real/generate.sh`
+
 ## 已知限制
 
-- `samples/` 是模擬資料，不是任何實際 EDA 工具的輸出；parser 尚未用真實 log 驗證。
+- `samples/` 是模擬資料，不是任何實際 EDA 工具的輸出；parser 只用小型的開源工具案例驗證過（見上節），沒有用商用 EDA 工具的 log。
 - 知識庫是一般性的排查方向，執行指令前請自行查證。
-- 解析靠關鍵字規則，可能漏抓或誤抓；結尾的統計行（如 `errors: 1`）也會被當成問題。
+- 解析靠關鍵字規則，可能漏抓或誤抓；以 `Warning:` 開頭但含錯誤字眼的行會被判成 ERROR；結尾的統計行（如 `errors: 1`）也會被當成問題。
 - 不會把有因果關係的錯誤串起來（例如磁碟滿導致 DRC 中止）。
 - 知識庫沒收錄的問題，仍可能配到不相關的條目。
 

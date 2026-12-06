@@ -1,0 +1,13 @@
+
+Magic 8.3 revision 105 - Compiled on Mon, 06 Dec 2021 22:32:27 +0200.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Loading "m1.tcl" from command line.
+The current style is "default".
+File no_such_cell.mag couldn't be read
+No such file or directory
+Creating new cell
+Error parsing "m1.tcl": invalid command name "not_a_command"
+Using technology "minimum", version 0.0

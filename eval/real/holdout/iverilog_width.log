@@ -1,0 +1,2 @@
+width.v:3: warning: Port 1 (d) of sub expects 8 bits, got 4.
+width.v:3:        : Padding 4 high bits of the port.

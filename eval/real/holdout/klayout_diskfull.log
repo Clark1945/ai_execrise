@@ -1,0 +1,7 @@
+Warning: Could not create backup file: unable to rename original file '/dev/full' to backup file
+ERROR: RuntimeError: Write error on file: /dev/full (errno=28) in ReportDatabase::save in Executable::cleanup
+  :/built-in-macros/_drc_engine.rb:121:in `save'
+  :/built-in-macros/_drc_engine.rb:121:in `write'
+  :/built-in-macros/_drc_engine.rb:111:in `finish'
+  :/built-in-macros/_drc_engine.rb:2750:in `_finish'
+  :/built-in-macros/drc_interpreters.lym:51:in `cleanup'

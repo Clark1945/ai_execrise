@@ -1,0 +1,5 @@
+simulation start
+ERROR: tb.v:4: checker mismatch: expected 1 got 0
+       Time: 0  Scope: tb
+FATAL: tb.v:5: stop after checker failure
+       Time: 0  Scope: tb
