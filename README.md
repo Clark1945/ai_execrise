@@ -18,7 +18,13 @@ ollama pull qwen3:4b-instruct
 .venv\Scripts\python.exe build_index.py
 ```
 
-Linux 請把 `.venv\Scripts\python.exe` 換成 `.venv/bin/python`（尚未在 Linux 上驗證）。
+Linux 請把 `.venv\Scripts\python.exe` 換成 `.venv/bin/python`，建立虛擬環境用 `python3 -m venv .venv`。Ubuntu 24.04 需要先安裝 venv 套件：
+
+```bash
+sudo apt-get install -y python3-venv
+```
+
+已在 WSL2 的 Ubuntu 24.04（Python 3.12.3）從全新 clone 驗證安裝、建索引、診斷、測試與評測。當時 Ollama 跑在 Windows 主機上，WSL 以 mirrored 網路模式透過 `localhost:11434` 連線；**在 Linux 上安裝 Ollama 本身尚未驗證**。
 
 ## 使用
 
@@ -127,7 +133,9 @@ new 組另外發現 parser 漏抓兩種錯誤（尚未修）：Icarus 的 `Inclu
 - 不會把有因果關係的錯誤串起來（例如磁碟滿導致 DRC 中止）。
 - 知識庫沒收錄的問題，仍可能配到不相關的條目。
 
-## 離線環境部署（尚未驗證）
+## 離線環境部署
+
+Python 套件的離線安裝已在 Ubuntu 24.04 上驗證：切斷網路後安裝成功，單元測試與 `--no-llm` 解析可執行（約 84 個 wheel、106 MB）。模型搬移的步驟**尚未驗證**。
 
 在有網路、且作業系統與 Python 版本相同的機器上：
 
